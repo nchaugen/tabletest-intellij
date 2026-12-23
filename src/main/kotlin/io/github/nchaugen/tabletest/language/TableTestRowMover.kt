@@ -8,6 +8,7 @@ import com.intellij.openapi.editor.Editor
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
 import com.intellij.psi.util.PsiTreeUtil
+import io.github.nchaugen.tabletest.language.psi.TableTestCommentLine
 import io.github.nchaugen.tabletest.language.psi.TableTestHeaderRow
 import io.github.nchaugen.tabletest.language.psi.TableTestRow
 
@@ -18,6 +19,7 @@ import io.github.nchaugen.tabletest.language.psi.TableTestRow
  * - Data rows can be swapped with adjacent data rows
  * - Header rows cannot be moved
  * - Data rows cannot be moved above the header
+ * - A known-issue marker moves with its row; other comments stay in place
  * - Works in both native .table files and injected content
  */
 class TableTestRowMover : StatementUpDownMover() {
@@ -68,7 +70,7 @@ class TableTestRowMover : StatementUpDownMover() {
         down: Boolean,
         toHostOffset: (PsiElement) -> Int
     ): Boolean {
-        val row = PsiTreeUtil.getParentOfType(element, TableTestRow::class.java, false)
+        val row = rowAt(element)
         if (row == null) {
             val headerRow = PsiTreeUtil.getParentOfType(element, TableTestHeaderRow::class.java, false)
             if (headerRow != null) {
@@ -92,6 +94,11 @@ class TableTestRowMover : StatementUpDownMover() {
         return true
     }
 
+    private fun rowAt(element: PsiElement): TableTestRow? =
+        PsiTreeUtil.getParentOfType(element, TableTestRow::class.java, false)
+            ?: PsiTreeUtil.getParentOfType(element, TableTestCommentLine::class.java, false)
+                ?.let(TableTestKnownIssueMarkers::markedRow)
+
     private fun findAdjacentDataRow(row: TableTestRow, down: Boolean): TableTestRow? {
         var sibling: PsiElement? = if (down) row.nextSibling else row.prevSibling
         while (sibling != null) {
@@ -102,14 +109,15 @@ class TableTestRowMover : StatementUpDownMover() {
     }
 
     private fun lineRangeOf(
-        element: PsiElement,
+        row: TableTestRow,
         document: Document,
         toHostOffset: (PsiElement) -> Int
     ): LineRange {
-        val startOffset = toHostOffset(element)
-        val endOffset = maxOf(startOffset + element.textLength - 1, startOffset)
+        val firstLine = TableTestKnownIssueMarkers.markerOf(row) ?: row
+        val startOffset = toHostOffset(row)
+        val endOffset = maxOf(startOffset + row.textLength - 1, startOffset)
         return LineRange(
-            document.getLineNumber(startOffset),
+            document.getLineNumber(toHostOffset(firstLine)),
             document.getLineNumber(endOffset) + 1
         )
     }

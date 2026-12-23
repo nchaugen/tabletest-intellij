@@ -73,7 +73,7 @@ Constraints:
 - Data rows cannot be moved above the header
 - Rows cannot be moved beyond file/table boundaries
 
-The move operation respects blank lines and comments, swapping entire logical rows.
+The move operation respects blank lines and comments, swapping entire logical rows. A known-issue marker moves with its row.
 
 ### Language Injection
 

@@ -9,6 +9,7 @@
 
 ### Fixed
 
+- Moving a row up or down takes its known-issue marker with it. Previously the marker stayed behind and marked another row.
 - The colour of comments can be changed on the TableTest colour settings page.
 
 ## [0.4.2] - 2026-07-18

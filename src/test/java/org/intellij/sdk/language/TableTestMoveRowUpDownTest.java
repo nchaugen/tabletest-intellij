@@ -179,6 +179,149 @@ public class TableTestMoveRowUpDownTest extends LightJavaCodeInsightFixtureTestC
             """);
     }
 
+    public void testMoveRowDownTakesItsKnownIssueMarker() {
+        myFixture.configureByText(
+            "test.table", """
+                header
+                // @known-issue: reason
+                <caret>row1
+                row2
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_DOWN_ACTION);
+        myFixture.checkResult("""
+            header
+            row2
+            // @known-issue: reason
+            row1
+            """);
+    }
+
+    public void testMoveRowUpTakesItsKnownIssueMarker() {
+        myFixture.configureByText(
+            "test.table", """
+                header
+                row1
+                // @known-issue: reason
+                <caret>row2
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_UP_ACTION);
+        myFixture.checkResult("""
+            header
+            // @known-issue: reason
+            row2
+            row1
+            """);
+    }
+
+    public void testMoveRowDownPastAMarkedRow() {
+        myFixture.configureByText(
+            "test.table", """
+                header
+                <caret>row1
+                // @known-issue: reason
+                row2
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_DOWN_ACTION);
+        myFixture.checkResult("""
+            header
+            // @known-issue: reason
+            row2
+            row1
+            """);
+    }
+
+    public void testMoveRowUpPastAMarkedRow() {
+        myFixture.configureByText(
+            "test.table", """
+                header
+                // @known-issue: reason
+                row1
+                <caret>row2
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_UP_ACTION);
+        myFixture.checkResult("""
+            header
+            row2
+            // @known-issue: reason
+            row1
+            """);
+    }
+
+    public void testMoveFromTheMarkerMovesItsRow() {
+        myFixture.configureByText(
+            "test.table", """
+                header
+                // @<caret>known-issue: reason
+                row1
+                row2
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_DOWN_ACTION);
+        myFixture.checkResult("""
+            header
+            row2
+            // @known-issue: reason
+            row1
+            """);
+    }
+
+    public void testMoveTwoMarkedRowsAroundAComment() {
+        myFixture.configureByText(
+            "test.table", """
+                header
+                // @known-issue: one
+                <caret>row1
+                // comment
+                // @known-issue: two
+                row2
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_DOWN_ACTION);
+        myFixture.checkResult("""
+            header
+            // @known-issue: two
+            row2
+            // comment
+            // @known-issue: one
+            row1
+            """);
+    }
+
+    public void testMoveMarkedRowInJavaTextBlock() {
+        myFixture.setCaresAboutInjection(true);
+        myFixture.configureByText(
+            "Test.java", """
+                public class Test {
+                    //language=tabletest
+                    @TableTest(\"""
+                        header
+                        // @known-issue: reason
+                        <caret>row1
+                        row2
+                        \""")
+                    void test() {}
+                }
+                """
+        );
+        myFixture.performEditorAction(IdeActions.ACTION_MOVE_STATEMENT_DOWN_ACTION);
+        myFixture.checkResult("""
+            public class Test {
+                //language=tabletest
+                @TableTest(\"""
+                    header
+                    row2
+                    // @known-issue: reason
+                    row1
+                    \""")
+                void test() {}
+            }
+            """);
+    }
+
     public void testMoveRowDownInJavaTextBlock() {
         myFixture.setCaresAboutInjection(true);
         myFixture.configureByText(
