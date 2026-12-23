@@ -24,7 +24,10 @@ kotlin {
 
 // Configure project's dependencies
 repositories {
-    mavenCentral()
+    mavenCentral {
+        // Maven Central does not have these packages. Asking for them fails the build when it refuses a CI runner (HTTP 429).
+        content { excludeGroupAndSubgroups("com.jetbrains.intellij") }
+    }
 
     // IntelliJ Platform Gradle Plugin Repositories Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-repositories-extension.html
     intellijPlatform {
