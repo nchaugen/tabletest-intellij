@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
 ### Added
 
 - A known-issue marker (`// @known-issue: reason`) and the row it marks are highlighted. The colours are on the TableTest colour settings page.
@@ -195,7 +197,8 @@
 - Syntax highlighting in TableTest tables
 - Auto-injection of TableTest language for Java `@TableTest` annotations
 
-[Unreleased]: https://github.com/nchaugen/tabletest-intellij/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/nchaugen/tabletest-intellij/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/nchaugen/tabletest-intellij/compare/v0.4.2...v0.5.1
 [0.4.2]: https://github.com/nchaugen/tabletest-intellij/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/nchaugen/tabletest-intellij/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/nchaugen/tabletest-intellij/compare/v0.3.1...v0.4.0
