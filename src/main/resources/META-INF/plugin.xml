@@ -33,6 +33,17 @@
                 language="TableTest"
                 implementationClass="io.github.nchaugen.tabletest.language.TableTestSyntaxHighlighterFactory"/>
 
+        <annotator
+                language="TableTest"
+                implementationClass="io.github.nchaugen.tabletest.language.TableTestKnownIssueAnnotator"/>
+
+        <additionalTextAttributes
+                scheme="Default"
+                file="colorSchemes/TableTestDefault.xml"/>
+        <additionalTextAttributes
+                scheme="Darcula"
+                file="colorSchemes/TableTestDarcula.xml"/>
+
         <colorSettingsPage
                 implementation="io.github.nchaugen.tabletest.language.TableTestColorSettingsPage"/>
 

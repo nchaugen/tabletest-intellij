@@ -24,6 +24,7 @@ Applies distinct colours to different elements of the table syntax:
 - **Delimiters**: Pipe characters (`|`) that separate columns
 - **Values**: Quoted strings, lists (`[...]`), sets (`{...}`), maps (`{key: value}`)
 - **Comments**: Line comments starting with `//`
+- **Known issues**: The `@known-issue` word of a marker (`// @known-issue: reason`), and a dotted line under the row it marks. A marker that is not directly above a data row is an error
 
 Colours are configurable via Settings > Editor > Color Scheme > TableTest.
 

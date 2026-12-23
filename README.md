@@ -10,7 +10,7 @@ Adds Java and Kotlin editor support for the [TableTest](https://github.com/nchau
 TableTest expresses test cases as readable tables, where each column is an input or expected output and each row is a test case. This plugin makes those tables easier to read, edit, and maintain in IntelliJ IDEA.
 
 ## Features
-- Configurable syntax highlighting colours for headers, values, separators, comments, and invalid values
+- Configurable syntax highlighting colours for headers, values, separators, comments, known issues, and invalid values
 - Smart auto-formatting for table indentation, row/column alignment, and value separators
 - Configurable value spacing rules in `Code Style > TableTest > Spaces`
 - Language injection for `@TableTest` in Java and Kotlin files
@@ -115,7 +115,7 @@ Adjust value spacing rules used by the TableTest formatter:
 Adjust syntax highlighting colours:
 
 1. Go to **Settings/Preferences** > **Editor** > **Colour Scheme** > **TableTest**
-2. Customise colours for headers, delimiters, values, and comments
+2. Customise colours for headers, delimiters, values, comments, and known issues
 3. Changes apply immediately
 
 ## Installation

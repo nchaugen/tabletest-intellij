@@ -61,6 +61,10 @@ class TableTestSyntaxHighlighter : SyntaxHighlighterBase() {
             createTextAttributesKey("TABLE_TEST_QUOTE", DefaultLanguageHighlighterColors.IDENTIFIER)
         val COMMENT_KEY: TextAttributesKey =
             createTextAttributesKey("TABLE_TEST_COMMENT", DefaultLanguageHighlighterColors.LINE_COMMENT)
+        val KNOWN_ISSUE_MARKER_KEY: TextAttributesKey =
+            createTextAttributesKey("TABLE_TEST_KNOWN_ISSUE_MARKER", DefaultLanguageHighlighterColors.DOC_COMMENT_TAG)
+        val KNOWN_ISSUE_ROW_KEY: TextAttributesKey =
+            createTextAttributesKey("TABLE_TEST_KNOWN_ISSUE_ROW")
         val BAD_CHARACTER_KEY: TextAttributesKey =
             createTextAttributesKey("TABLE_TEST_BAD_CHARACTER", HighlighterColors.BAD_CHARACTER)
     }

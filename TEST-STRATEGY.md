@@ -29,6 +29,7 @@ The plugin operates in three contexts: native `.table` files, Java text blocks, 
 |-------------------------|-----------|------------------|
 | Token-to-colour mapping | Yes       | -                |
 | All syntax elements     | Yes       | -                |
+| Known-issue annotator   | Yes       | Smoke test       |
 
 **Rationale**: Highlighting is applied based on PSI element types, which are context-independent. Once tokens are correctly identified (verified by parsing tests), highlighting rules apply uniformly.
 

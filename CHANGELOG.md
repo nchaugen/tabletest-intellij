@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- A known-issue marker (`// @known-issue: reason`) and the row it marks are highlighted. The colours are on the TableTest colour settings page.
+- A known-issue marker that is not directly above a data row is reported as an error, and the formatter leaves such a table unchanged.
+
+### Fixed
+
+- The colour of comments can be changed on the TableTest colour settings page.
+
 ## [0.4.2] - 2026-07-18
 
 ### Changed

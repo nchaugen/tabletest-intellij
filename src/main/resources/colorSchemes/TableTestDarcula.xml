@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list>
+    <option name="TABLE_TEST_KNOWN_ISSUE_ROW">
+        <value>
+            <option name="EFFECT_COLOR" value="CCA700"/>
+            <!-- A bold dotted line under the text -->
+            <option name="EFFECT_TYPE" value="5"/>
+        </value>
+    </option>
+</list>

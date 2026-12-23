@@ -8,7 +8,9 @@ import com.intellij.formatting.SpacingBuilder
 import com.intellij.psi.codeStyle.CommonCodeStyleSettings
 import com.intellij.psi.codeStyle.CodeStyleSettings
 import com.intellij.psi.PsiErrorElement
+import com.intellij.psi.PsiFile
 import com.intellij.psi.util.PsiTreeUtil
+import io.github.nchaugen.tabletest.language.psi.TableTestCommentLine
 import io.github.nchaugen.tabletest.language.psi.TableTestTypes.COLON
 import io.github.nchaugen.tabletest.language.psi.TableTestTypes.COMMA
 import io.github.nchaugen.tabletest.language.psi.TableTestTypes.LEFT_BRACE
@@ -22,7 +24,6 @@ class TableTestFormattingModelBuilder : FormattingModelBuilder {
 
     override fun createModel(formattingContext: FormattingContext): FormattingModel {
         val psiFile = formattingContext.node.psi.containingFile
-        val hasErrors = !PsiTreeUtil.collectElementsOfType(psiFile, PsiErrorElement::class.java).isEmpty()
 
         return createFormattingModelForPsiFile(
             psiFile,
@@ -30,11 +31,16 @@ class TableTestFormattingModelBuilder : FormattingModelBuilder {
                 node = formattingContext.node,
                 wrap = null,
                 alignment = null,
-                spacingBuilder = if (hasErrors) null else createSpacingBuilder(formattingContext.codeStyleSettings)
+                spacingBuilder = if (hasErrors(psiFile)) null else createSpacingBuilder(formattingContext.codeStyleSettings)
             ),
             formattingContext.codeStyleSettings
         )
     }
+
+    private fun hasErrors(psiFile: PsiFile): Boolean =
+        PsiTreeUtil.findChildOfType(psiFile, PsiErrorElement::class.java) != null ||
+            PsiTreeUtil.findChildrenOfType(psiFile, TableTestCommentLine::class.java)
+                .any(TableTestKnownIssueMarkers::isMisplaced)
 
     private fun createSpacingBuilder(settings: CodeStyleSettings): SpacingBuilder {
         val commonSettings: CommonCodeStyleSettings = settings.getCommonSettings(TableTestLanguage)
