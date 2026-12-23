@@ -34,6 +34,7 @@ IntelliJ Platform plugin providing language support for TableTest – a data-dri
 | `TableTestParserDefinition.kt`         | Connects lexer, parser, PSI          |
 | `TableTestFormattingModelBuilder.kt`   | Entry point for formatting           |
 | `TableTestBlock/RowBlock/CellBlock.kt` | Pipe alignment and spacing           |
+| `TableTestProblems.kt`                 | Rules that the grammar cannot express |
 | `TableTestSyntaxHighlighter.kt`        | Token-to-color mapping               |
 
 ### Language Injection
@@ -59,6 +60,8 @@ See [TEST-STRATEGY.md](TEST-STRATEGY.md) for the full testing strategy.
 **Key principle**: Context-independent logic (lexer, parser, alignment, spacing) is tested once with `.table` files. Context-dependent logic (indentation, boundary handling) has targeted tests per context.
 
 Test data in `src/test/testData/` - pairs of input files and expected outputs.
+
+`src/test/testData/spec` is a copy of the fixtures of `tabletest-spec`, which decide what is valid and how a table formats. Copy them again with `scripts/sync-fixtures.sh`; before a release, `scripts/sync-fixtures.sh --check` must pass. `TableTestSpecFixturesTest` lists the cases that the plugin leaves by choice.
 
 **Known test framework bug**: `CodeStyleManager.reformat()` corrupts output when injected content has inconsistent indentation. Tests use `reformatText()` as a workaround. See the [JetBrains bug report](https://platform.jetbrains.com/t/codestylemanager-reformat-produces-corrupted-output-for-injected-content-with-inconsistent-indentation/3504) for details.
 

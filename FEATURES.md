@@ -22,11 +22,23 @@ Applies distinct colours to different elements of the table syntax:
 
 - **Headers**: Input headers and output headers (with `?` suffix) use different colours
 - **Delimiters**: Pipe characters (`|`) that separate columns
-- **Values**: Quoted strings, lists (`[...]`), sets (`{...}`), maps (`{key: value}`)
+- **Values**: Quoted strings, lists (`[...]`), sets (`{...}`), maps (`[key: value]`)
 - **Comments**: Line comments starting with `//`
 - **Known issues**: The `@known-issue` word of a marker (`// @known-issue: reason`), and a dotted line under the row it marks. A marker that is not directly above a data row is an error
 
 Colours are configurable via Settings > Editor > Color Scheme > TableTest.
+
+### Error Checks
+
+A table that breaks the TableTest format shows an error where it does. Besides the syntax of each value, the plugin checks for:
+
+- a blank header
+- a row with another number of cells than the header row
+- a map with the same key twice
+- `[ ]` or `{ }` with a space inside
+- a known-issue marker that is not directly above a data row
+
+The formatter leaves such a table unchanged.
 
 ### Auto-Formatting
 

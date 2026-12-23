@@ -7,10 +7,6 @@ import com.intellij.formatting.FormattingModelProvider.createFormattingModelForP
 import com.intellij.formatting.SpacingBuilder
 import com.intellij.psi.codeStyle.CommonCodeStyleSettings
 import com.intellij.psi.codeStyle.CodeStyleSettings
-import com.intellij.psi.PsiErrorElement
-import com.intellij.psi.PsiFile
-import com.intellij.psi.util.PsiTreeUtil
-import io.github.nchaugen.tabletest.language.psi.TableTestCommentLine
 import io.github.nchaugen.tabletest.language.psi.TableTestTypes.COLON
 import io.github.nchaugen.tabletest.language.psi.TableTestTypes.COMMA
 import io.github.nchaugen.tabletest.language.psi.TableTestTypes.LEFT_BRACE
@@ -31,22 +27,21 @@ class TableTestFormattingModelBuilder : FormattingModelBuilder {
                 node = formattingContext.node,
                 wrap = null,
                 alignment = null,
-                spacingBuilder = if (hasErrors(psiFile)) null else createSpacingBuilder(formattingContext.codeStyleSettings)
+                spacingBuilder = if (TableTestProblems.existIn(psiFile)) null else createSpacingBuilder(formattingContext.codeStyleSettings)
             ),
             formattingContext.codeStyleSettings
         )
     }
-
-    private fun hasErrors(psiFile: PsiFile): Boolean =
-        PsiTreeUtil.findChildOfType(psiFile, PsiErrorElement::class.java) != null ||
-            PsiTreeUtil.findChildrenOfType(psiFile, TableTestCommentLine::class.java)
-                .any(TableTestKnownIssueMarkers::isMisplaced)
 
     private fun createSpacingBuilder(settings: CodeStyleSettings): SpacingBuilder {
         val commonSettings: CommonCodeStyleSettings = settings.getCommonSettings(TableTestLanguage)
 
         return SpacingBuilder(settings, TableTestLanguage)
             .around(PIPE).spaces(1)
+            .between(LEFT_BRACKET, RIGHT_BRACKET).spaces(0)
+            .between(LEFT_BRACE, RIGHT_BRACE).spaces(0)
+            .between(LEFT_BRACKET, COLON).spaces(0)
+            .between(COLON, RIGHT_BRACKET).spaces(0)
             .before(LINE_COMMENT).spaces(0)
             .after(LINE_COMMENT).spaces(0)  // COMMENT token includes original spacing
             .before(COLON).spaces(toSpaces(commonSettings.SPACE_BEFORE_COLON))

@@ -29,15 +29,15 @@
 
 table ::= (INITIAL_NEWLINE | comment_line)* header_row (BLANK_LINE | comment_line | row)*
 
-header_row ::= header ('|' header)* '\n'
-header ::= INPUT_HEADER | OUTPUT_HEADER
-comment_line ::= '//' COMMENT? '\n'
+header_row ::= header ('|' header)* ('\n' | <<eof>>)
+header ::= INPUT_HEADER | OUTPUT_HEADER | map | list | set
+comment_line ::= '//' COMMENT? ('\n' | <<eof>>)
 row ::= row_content ('\n' | <<eof>>) | '\n'
 private row_content ::= element ('|' element?)* | ('|' element?)+
 
 element ::= map | list | set | string
 
-map ::= '[' map_entry (',' map_entry)* ']' | EMPTY_MAP
+map ::= '[' map_entry (',' map_entry)* ']' | '[' ':' ']' | EMPTY_MAP
 list ::= '[' (element (',' element)* )? ']'
 set ::= '{' (element (',' element)* )? '}'
 

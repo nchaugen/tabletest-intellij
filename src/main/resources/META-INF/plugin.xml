@@ -36,6 +36,9 @@
         <annotator
                 language="TableTest"
                 implementationClass="io.github.nchaugen.tabletest.language.TableTestKnownIssueAnnotator"/>
+        <annotator
+                language="TableTest"
+                implementationClass="io.github.nchaugen.tabletest.language.TableTestProblemAnnotator"/>
 
         <additionalTextAttributes
                 scheme="Default"

@@ -2,6 +2,7 @@ package io.github.nchaugen.tabletest.language
 
 import com.intellij.lang.injection.InjectedLanguageManager
 import com.intellij.openapi.editor.Document
+import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.TextRange
 import com.intellij.psi.ElementManipulators
 import com.intellij.psi.PsiAnnotation
@@ -10,6 +11,7 @@ import com.intellij.psi.PsiAnnotationMemberValue
 import com.intellij.psi.PsiDocumentManager
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
+import com.intellij.psi.PsiFileFactory
 import com.intellij.psi.PsiJavaFile
 import com.intellij.psi.PsiLanguageInjectionHost
 import com.intellij.psi.PsiLiteralExpression
@@ -19,7 +21,8 @@ import com.intellij.psi.impl.source.codeStyle.PostFormatProcessor
 import com.intellij.psi.util.PsiTreeUtil
 
 /**
- * Aligns closing quotes for Java @TableTest String[] rows by normalising row lengths.
+ * Aligns closing quotes for Java @TableTest String[] rows by normalising row lengths. An array
+ * whose table breaks the format stays unchanged.
  *
  * Responsibility: update trailing spaces in array element strings after formatting.
  */
@@ -114,7 +117,15 @@ class TableTestTrailingWhitespacePostFormatProcessor : PostFormatProcessor {
         val literals: List<PsiLiteralExpression> = arrayValue.initializers
             .mapNotNull(::asStringLiteral)
         if (literals.size != arrayValue.initializers.size) return null
-        return literals
+        return literals.takeUnless(::breakTheFormat)
+    }
+
+    private fun breakTheFormat(literals: List<PsiLiteralExpression>): Boolean {
+        val table: String = literals.joinToString("\n") { literal -> literal.value as String }
+        val project: Project = literals.firstOrNull()?.project ?: return false
+        return TableTestProblems.existIn(
+            PsiFileFactory.getInstance(project).createFileFromText("rows.table", TableTestLanguage, table)
+        )
     }
 
     private fun quoteAlignmentReplacements(

@@ -21,6 +21,8 @@ The plugin operates in three contexts: native `.table` files, Java text blocks, 
 | Error detection         | Yes       | -                |
 | Syntax edge cases       | Yes       | -                |
 
+`TableTestSpecFixturesTest` runs the parse and format fixtures of `tabletest-spec`, so a syntax edge case belongs there, not in a test of the plugin.
+
 **Rationale**: The lexer and parser operate on raw text extracted from any context. The PSI structure is identical regardless of source.
 
 ### Syntax Highlighting

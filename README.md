@@ -76,10 +76,10 @@ A TableTest table consists of:
 
 The plugin supports various value types:
 - Simple values: `1`, `true`, `hello`
-- Quoted strings: `"text with spaces"` (supports escaped quotes: `"contains \"escaped\" quotes"`)
+- Quoted strings: `"text | with a pipe"` (no escape character: put `'` inside `"…"`, and the other way round)
 - Lists: `[1, 2, 3]`
 - Sets: `{a, b, c}`
-- Maps: `{key: value, foo: bar}`
+- Maps: `[key: value, foo: bar]`
 
 ### Keyboard Shortcuts
 

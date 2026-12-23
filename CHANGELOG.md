@@ -6,9 +6,12 @@
 
 - A known-issue marker (`// @known-issue: reason`) and the row it marks are highlighted. The colours are on the TableTest colour settings page.
 - A known-issue marker that is not directly above a data row is reported as an error, and the formatter leaves such a table unchanged.
+- A repeated map key, a row with another number of cells than the header row, and `[ ]` or `{ }` with a space inside are reported as errors. The formatter leaves such a table unchanged.
 
 ### Fixed
 
+- A map key with a space (`[first name: Ada]`), a quoted header (`'a|b'`), and a table that ends at the closing `"""` no longer show an error, and the table is formatted.
+- Formatting no longer adds spaces to the rows of a Java string array when its table has an error.
 - Moving a row up or down takes its known-issue marker with it. Previously the marker stayed behind and marked another row.
 - The colour of comments can be changed on the TableTest colour settings page.
 
