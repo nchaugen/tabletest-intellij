@@ -5,16 +5,17 @@
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/27334-tabletest.svg)](https://plugins.jetbrains.com/plugin/27334-tabletest)
 
 <!-- Plugin description -->
-Adds Java and Kotlin editor support for the [TableTest](https://github.com/nchaugen/tabletest) table language used in data-driven JUnit tests.
+Highlights, checks and formats [TableTest](https://tabletest.org) tables in Java and Kotlin tests, and in `.table` files.
 
-TableTest expresses test cases as readable tables, where each column is an input or expected output and each row is a test case. This plugin makes those tables easier to read, edit, and maintain in IntelliJ IDEA.
+TableTest is a JUnit extension for tests that you write as a table. Each column is an input or an expected value, and each row is a test case.
 
-## Features
-- Configurable syntax highlighting colours for headers, values, separators, comments, known issues, and invalid values
-- Smart auto-formatting for table indentation, row/column alignment, and value separators
-- Configurable value spacing rules in `Code Style > TableTest > Spaces`
-- Language injection for `@TableTest` in Java and Kotlin files
-- Row move shortcuts and comment toggle support
+- **Format** a table with *Reformat Code*: the columns line up, and a table with an error stays as it is
+- **See errors while you type**, such as a row with a missing cell or a map with the same key twice
+- **Read a table quickly**: headers, expected values, map keys and known issues have their own look
+- **Move a row up or down** with the usual shortcuts, and its known-issue marker moves with it
+- **Adjust** the colours and the spaces inside lists, sets and maps in the settings
+
+It works in every `@TableTest` annotation, with nothing to set up.
 
 <!-- Plugin description end -->
 
